@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" aria-label="Calligraphy Quadrupole Seal">
+  <defs>
+    <radialGradient id="sealBg" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#c93b2b"/>
+      <stop offset="100%" stop-color="#8b2016"/>
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="104" height="104" rx="14" fill="url(#sealBg)" stroke="#5c120b" stroke-width="4"/>
+  <rect x="16" y="16" width="88" height="88" rx="9" fill="none" stroke="#f4e6cc" stroke-width="2" stroke-opacity="0.75"/>
+  <!-- Four stylized quadrupole pole marks -->
+  <circle cx="60" cy="28" r="5" fill="#f4e6cc"/>
+  <circle cx="60" cy="92" r="5" fill="#f4e6cc"/>
+  <circle cx="28" cy="60" r="5" fill="#f4e6cc"/>
+  <circle cx="92" cy="60" r="5" fill="#f4e6cc"/>
+  <!-- Center calligraphy brush ring & ion -->
+  <path d="M60 36 C74 36, 84 46, 84 60 C84 74, 74 84, 60 84 C46 84, 36 74, 36 60 C36 46, 46 36, 60 36 Z" fill="none" stroke="#f4e6cc" stroke-width="3.5" stroke-dasharray="14 6"/>
+  <circle cx="60" cy="60" r="9" fill="#7dd3fc" stroke="#f4e6cc" stroke-width="2.5"/>
+</svg>

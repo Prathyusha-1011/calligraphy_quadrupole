@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calligraphy Quadrupole — Ancient Ink Physics Puzzle</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="studio-backdrop" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <!-- ==================== MAIN MENU ==================== -->
+    <section id="screen-menu" class="screen screen--active" aria-labelledby="game-title">
+      <div class="scroll-card scroll-card--menu">
+        <div class="scroll-roller scroll-roller--top" aria-hidden="true"></div>
+
+        <header class="menu-header">
+          <img src="assets/images/seal-emblem.svg" alt="Calligraphy Quadrupole Seal" class="seal-emblem" />
+          <p class="studio-kicker">Ancient Scroll Parchment Studio</p>
+          <h1 id="game-title" class="game-title">CALLIGRAPHY QUADRUPOLE</h1>
+          <p class="game-subtitle">
+            Alternate four-pole electromagnetic ink fields to guide a drifting ion through
+            ancient scroll pathways, friction stations, and treacherous ink spills.
+          </p>
+        </header>
+
+        <div class="menu-actions">
+          <button id="btn-play" class="btn btn--primary" type="button">Play Game</button>
+          <button id="btn-howto" class="btn btn--secondary" type="button">How to Play</button>
+          <button id="btn-sound-menu" class="btn btn--ghost" type="button" aria-pressed="true">
+            Sound: On
+          </button>
+        </div>
+
+        <section class="controls-panel" aria-label="Game Controls">
+          <h2 class="section-heading">Studio Controls</h2>
+          <div class="controls-grid">
+            <div class="control-item"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd><span>Steer Ion</span></div>
+            <div class="control-item"><kbd>Space</kbd><span>Switch Field (N–S / E–W)</span></div>
+            <div class="control-item"><kbd>P</kbd><span>Pause / Resume</span></div>
+            <div class="control-item"><kbd>R</kbd><span>Restart Level</span></div>
+          </div>
+          <p class="controls-note">On-screen directional and field-switch buttons are also available during gameplay.</p>
+        </section>
+
+        <div class="scroll-roller scroll-roller--bottom" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW TO PLAY ==================== -->
+    <section id="screen-howto" class="screen" aria-labelledby="howto-title">
+      <div class="scroll-card scroll-card--wide">
+        <div class="scroll-roller scroll-roller--top" aria-hidden="true"></div>
+        <h2 id="howto-title" class="screen-title">Scroll Master's Guide</h2>
+
+        <div class="howto-grid">
+          <article class="howto-card">
+            <h3>1. Quadrupole Field Switching</h3>
+            <p>
+              Four electromagnetic ink-poles surround your route: <strong>North, South, East, West</strong>.
+              Press <kbd>Space</kbd> to alternate between <strong>N–S Active</strong> (for vertical North/South tubes)
+              and <strong>E–W Active</strong> (for horizontal East/West tubes). Matching the tube direction stabilizes
+              and propels the ion; a mismatch pulls the ion toward the walls.
+            </p>
+          </article>
+
+          <article class="howto-card">
+            <h3>2. Friction Stations</h3>
+            <p>
+              <strong>High-Friction Stations</strong> (dark, cross-hatched charcoal ink) slow the ion sharply—you must
+              engage the matching field polarity to power through.
+              <strong>Zero-Friction Zones</strong> (glowing smooth jade paths) let the ion glide fast—time your turns
+              and counter-steering carefully!
+            </p>
+          </article>
+
+          <article class="howto-card">
+            <h3>3. Ink Spills &amp; Tube Boundaries</h3>
+            <p>
+              Steer smoothly with the <strong>Arrow Keys</strong> (or on-screen buttons) to stay inside the hand-drawn
+              parchment tube and weave past dark <strong>Ink Spill</strong> obstacles. Reaching the glowing inkstone
+              collection vessel completes the level.
+            </p>
+          </article>
+        </div>
+
+        <div class="screen-footer-actions">
+          <button id="btn-howto-levels" class="btn btn--primary" type="button">Select Level</button>
+          <button id="btn-howto-back" class="btn btn--secondary" type="button">Back to Menu</button>
+        </div>
+        <div class="scroll-roller scroll-roller--bottom" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ==================== LEVEL SELECTION ==================== -->
+    <section id="screen-levels" class="screen" aria-labelledby="levels-title">
+      <div class="scroll-card scroll-card--wide">
+        <div class="scroll-roller scroll-roller--top" aria-hidden="true"></div>
+        <h2 id="levels-title" class="screen-title">Select Scroll Route</h2>
+        <p class="screen-lead">Choose one of the two studio commissions below.</p>
+
+        <div class="level-cards">
+          <article class="level-card">
+            <div class="level-card__top">
+              <span class="difficulty-badge difficulty-badge--easy">Level 1 • Easy Tutorial</span>
+              <span id="badge-lvl1-clear" class="clear-badge" hidden>Completed</span>
+            </div>
+            <h3>The First Ink Journey</h3>
+            <p>
+              Learn the four-pole quadrupole mechanism inside a simple scroll studio. Features one
+              high-friction station, one zero-friction zone, and one ink spill obstacle.
+            </p>
+            <button id="btn-start-level1" class="btn btn--primary" type="button">Enter Level 1</button>
+          </article>
+
+          <article class="level-card">
+            <div class="level-card__top">
+              <span class="difficulty-badge difficulty-badge--medium">Level 2 • Medium Puzzle</span>
+              <span id="badge-lvl2-clear" class="clear-badge" hidden>Completed</span>
+            </div>
+            <h3>The Complex Calligraphy Route</h3>
+            <p>
+              Master rapid field alternation across an intricate winding scroll with multiple quadrupole
+              stations, alternating friction zones, and four ink spill hazards.
+            </p>
+            <button id="btn-start-level2" class="btn btn--primary" type="button">Enter Level 2</button>
+          </article>
+        </div>
+
+        <div class="screen-footer-actions">
+          <button id="btn-levels-back" class="btn btn--secondary" type="button">Back to Menu</button>
+        </div>
+        <div class="scroll-roller scroll-roller--bottom" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <section id="screen-game" class="screen screen--game" aria-label="Gameplay Area">
+      <header class="hud-bar">
+        <div class="hud-group hud-group--title">
+          <span id="hud-level-badge" class="hud-pill hud-pill--level">Level 1</span>
+          <span id="hud-level-name" class="hud-level-name">The First Ink Journey</span>
+        </div>
+
+        <div class="hud-group hud-group--status">
+          <div class="hud-metric">
+            <span class="hud-label">Route Progress</span>
+            <div class="progress-track" aria-label="Level progress">
+              <div id="hud-progress-fill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span id="hud-progress-text" class="hud-value">0%</span>
+          </div>
+
+          <div class="hud-metric">
+            <span class="hud-label">Active Field</span>
+            <span id="hud-field-badge" class="hud-pill hud-pill--field-ew">E–W Poles</span>
+          </div>
+
+          <div class="hud-metric">
+            <span class="hud-label">Zone</span>
+            <span id="hud-zone-badge" class="hud-pill hud-pill--zone">Inkway</span>
+          </div>
+
+          <div class="hud-metric">
+            <span class="hud-label">Attempts</span>
+            <span id="hud-attempts" class="hud-pill hud-pill--attempts">3 / 3</span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-group--actions">
+          <button id="btn-sound-game" class="btn btn--hud" type="button" title="Toggle Sound">Sound: On</button>
+          <button id="btn-help-game" class="btn btn--hud" type="button" title="Quick Guide">Guide</button>
+          <button id="btn-pause" class="btn btn--hud" type="button" title="Pause (P)">Pause</button>
+          <button id="btn-restart" class="btn btn--hud" type="button" title="Restart (R)">Restart</button>
+          <button id="btn-menu-game" class="btn btn--hud" type="button" title="Return to Main Menu">Menu</button>
+        </div>
+      </header>
+
+      <div id="canvas-wrap" class="canvas-wrap">
+        <canvas id="game-canvas" width="960" height="560"></canvas>
+
+        <!-- Tutorial Overlay (Level 1) -->
+        <div id="overlay-tutorial" class="game-overlay" hidden>
+          <div class="overlay-card">
+            <span class="overlay-tag">Studio Briefing • Level 1</span>
+            <h3>Welcome to the Parchment Studio</h3>
+            <ul class="tutorial-list">
+              <li><strong>Steer the Ion:</strong> Use <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> or the on-screen arrows to guide the glowing particle.</li>
+              <li><strong>Switch Quadrupole Field:</strong> Press <kbd>Space</kbd> to toggle between <strong>E–W</strong> (for horizontal corridors) and <strong>N–S</strong> (for vertical corridors).</li>
+              <li><strong>Friction Zones:</strong> Glide swiftly through glowing <em>Zero-Friction</em> channels, and match your field polarity to push through dark <em>High-Friction</em> stations.</li>
+              <li><strong>Avoid Ink Spills:</strong> Stay inside the tube walls and steer around the dark ink blotch to reach the Inkstone Vessel!</li>
+            </ul>
+            <button id="btn-tutorial-start" class="btn btn--primary" type="button">Begin Ink Journey</button>
+          </div>
+        </div>
+
+        <!-- Pause Overlay -->
+        <div id="overlay-pause" class="game-overlay" hidden>
+          <div class="overlay-card overlay-card--compact">
+            <span class="overlay-tag">Brush Resting</span>
+            <h3>Game Paused</h3>
+            <p>Take a breath—the parchment ink awaits your command.</p>
+            <div class="overlay-actions">
+              <button id="btn-resume" class="btn btn--primary" type="button">Resume (P)</button>
+              <button id="btn-pause-restart" class="btn btn--secondary" type="button">Restart Level</button>
+              <button id="btn-pause-menu" class="btn btn--ghost" type="button">Main Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Failure Overlay -->
+        <div id="overlay-fail" class="game-overlay" hidden>
+          <div class="overlay-card overlay-card--compact">
+            <span class="overlay-tag overlay-tag--danger">Ink Disrupted</span>
+            <h3 id="fail-title">Ink Spilled!</h3>
+            <p id="fail-message">The ion collided with an obstacle.</p>
+            <p id="fail-attempts-note" class="attempts-note"></p>
+            <div class="overlay-actions">
+              <button id="btn-retry" class="btn btn--primary" type="button">Retry</button>
+              <button id="btn-fail-restart" class="btn btn--secondary" type="button">Restart Level</button>
+              <button id="btn-fail-menu" class="btn btn--ghost" type="button">Main Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Level 1 Completed Overlay -->
+        <div id="overlay-level1-win" class="game-overlay" hidden>
+          <div class="overlay-card overlay-card--compact">
+            <span class="overlay-tag overlay-tag--gold">Scroll Sealed</span>
+            <h3>Level 1 Completed!</h3>
+            <p id="lvl1-stats">You guided the ion cleanly to the ink collection vessel.</p>
+            <div class="overlay-actions">
+              <button id="btn-continue-level2" class="btn btn--primary" type="button">Continue to Level 2</button>
+              <button id="btn-lvl1-replay" class="btn btn--secondary" type="button">Replay Level 1</button>
+              <button id="btn-lvl1-menu" class="btn btn--ghost" type="button">Main Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Level 2 Completed / Final Victory Screen -->
+        <div id="overlay-final-win" class="game-overlay" hidden>
+          <div class="overlay-card">
+            <img src="assets/images/seal-emblem.svg" alt="Master Seal" class="seal-emblem seal-emblem--small" />
+            <span class="overlay-tag overlay-tag--gold">Grand Commission Complete</span>
+            <h3>Master of Calligraphy!</h3>
+            <p id="lvl2-stats">
+              You conquered the complex calligraphy route, balancing quadrupole polarities across
+              every friction zone and ink spill.
+            </p>
+            <div class="overlay-actions">
+              <button id="btn-final-replay" class="btn btn--primary" type="button">Replay Level 2</button>
+              <button id="btn-final-levels" class="btn btn--secondary" type="button">Level Select</button>
+              <button id="btn-final-menu" class="btn btn--ghost" type="button">Main Menu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- On-Screen Controls & Legend -->
+      <footer class="controls-deck">
+        <div class="dpad" aria-label="On-screen directional controls">
+          <button class="dpad-btn dpad-btn--up" data-dir="up" type="button" aria-label="Move Ion Up">▲</button>
+          <button class="dpad-btn dpad-btn--left" data-dir="left" type="button" aria-label="Move Ion Left">◀</button>
+          <div class="dpad-center" aria-hidden="true">ION</div>
+          <button class="dpad-btn dpad-btn--right" data-dir="right" type="button" aria-label="Move Ion Right">▶</button>
+          <button class="dpad-btn dpad-btn--down" data-dir="down" type="button" aria-label="Move Ion Down">▼</button>
+        </div>
+
+        <div class="field-switch-panel">
+          <button id="btn-switch-field" class="btn btn--field-switch" type="button">
+            <span class="pole-compass" id="mini-compass" data-mode="EW" aria-hidden="true">
+              <span class="pole pole-n">N</span>
+              <span class="pole pole-s">S</span>
+              <span class="pole pole-e">E</span>
+              <span class="pole pole-w">W</span>
+            </span>
+            <span class="field-btn-copy">
+              <strong>Switch Quadrupole Field</strong>
+              <small id="field-btn-sub">Active: East–West (Horizontal) • [Space]</small>
+            </span>
+          </button>
+        </div>
+
+        <div class="legend-strip">
+          <div class="legend-item"><span class="swatch swatch--high"></span>High-Friction (Match Field!)</div>
+          <div class="legend-item"><span class="swatch swatch--zero"></span>Zero-Friction (Fast Glide)</div>
+          <div class="legend-item"><span class="swatch swatch--spill"></span>Ink Spill (Avoid)</div>
+          <div class="legend-item"><span class="swatch swatch--key"></span><kbd>P</kbd> Pause • <kbd>R</kbd> Restart</div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/game.js"></script>
+</body>
+</html>
